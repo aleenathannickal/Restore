@@ -1,12 +1,11 @@
-import { useState,useEffect } from "react";
-import type { Product } from "../models/Product";
-import Catalog from "../../features/catalog/Catalog";
+import { useState } from "react";
 import Container from "@mui/material/Container/Container";
 import Navbar from "./Navbar";
 import { Box, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
+import { Outlet } from "react-router-dom";
 
 function App() {
-  const[products,setProducts]=useState<Product[]>([]);
+ 
   const[darkMode,setdarkMode]=useState(false);
   const paletteType= darkMode ? 'dark' : 'light';
   const theme = createTheme({
@@ -21,17 +20,13 @@ function App() {
   });
   const toggleDarkMode = () => {setdarkMode(!darkMode);}
 
-    useEffect(() => {fetch('https://localhost:5001/api/products')
-    .then(response => response.json())
-    .then(data=>setProducts(data))},[]);
-
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
     <Navbar toggleDarkMode={toggleDarkMode} darkMode={darkMode}></Navbar>
     <Box sx={{ backgroundColor: (darkMode? '#121212' : '#eaeaea'), minHeight: '100vh' }}>
     <Container maxWidth="xl" sx={{mt:14}}>
-      <Catalog products={products}></Catalog>
+     <Outlet/>
     </Container >
     </Box>
     </ThemeProvider>
